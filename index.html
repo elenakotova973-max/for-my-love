@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>CRITICAL_SYSTEM_MESSAGE: I LOVE YOU</title>
+    <style>
+        body { 
+            background-color: #0d0208; 
+            color: #ff00ea; 
+            font-family: 'Courier New', Courier, monospace; 
+            margin: 0; 
+            overflow-x: hidden; 
+            text-align: center;
+            cursor: crosshair; /* Курсор в виде прицела, по-хакерски */
+        }
+
+        /* Бегущая строка */
+        .marquee-container {
+            background: #1a1a1a;
+            padding: 10px 0;
+            border-bottom: 2px solid #ff00ea;
+        }
+        marquee {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .rainbow-text {
+            background: linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .content { position: relative; z-index: 10; padding-top: 50px; }
+        
+        h1 { 
+            font-size: 3.5rem; 
+            text-transform: uppercase;
+            text-shadow: 0 0 20px #ff00ea, 0 0 40px #ff00ea;
+            animation: blink 0.8s infinite;
+            margin: 20px 0;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        .photo-container {
+            margin: 30px auto;
+            width: fit-content;
+        }
+        .photo-container img {
+            width: 350px;
+            border: 5px solid #fff;
+            box-shadow: 0 0 30px #ff00ea;
+            border-radius: 20px;
+        }
+
+        .message {
+            background: rgba(0, 0, 0, 0.9);
+            display: inline-block;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 85%; /* Увеличила ширину, чтобы влез текст */
+            min-height: 180px; /* Запас по высоте */
+            border: 2px solid #ff00ea;
+            color: #fff;
+            margin-bottom: 100px;
+            box-sizing: border-box;
+        }
+
+        #matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .heart-icon { color: #ff0000; font-size: 30px; }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix"></canvas>
+
+    <div class="content">
+        <div class="marquee-container">
+            <marquee scrollamount="12">
+                <span class="rainbow-text">ТЫ У МЕНЯ САМЫЙ ЛУЧШИЙ И Я ВСЕГДА БУДУ РЯДОМ! ❤ ТЫ У МЕНЯ САМЫЙ ЛУЧШИЙ И Я ВСЕГДА БУДУ РЯДОМ! ❤</span>
+            </marquee>
+        </div>
+
+        <h1>ВНИМАНИЕ: Я ТЕБЯ ЛЮБЛЮ!</h1>
+
+        <div class="photo-container">
+            <img src="my_love.jpg" alt="Самый лучший человек">
+        </div>
+
+        <div class="message">
+            <p>> Запуск протокола "Обожание"... [DONE]</p>
+            <p>> Анализ совместимости... [1000000%]</p>
+            <p>> Любимый, просто хотела напомнить, что ты — мой самый идеальный код. В тебе нет ни одного лишнего символа, и я безумно рада, что мы в одной команде. Ты лучший! <span class="heart-icon">❤</span></p>
+            <p style="color: #ff00ea; font-weight: bold;">[СИСТЕМА: ОБНАРУЖЕНА КРИТИЧЕСКАЯ КОНЦЕНТРАЦИЯ ЛЮБВИ]</p>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. ЭФФЕКТ МАТРИЦЫ ---
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const alphabet = "LOVE❤YOU❤ALWAYS❤BEST❤";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const rainDrops = Array(Math.floor(columns)).fill(1);
+
+        const draw = () => {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#ff00ea'; 
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) rainDrops[i] = 0;
+                rainDrops[i]++;
+            }
+        };
+        setInterval(draw, 30);
+
+        // --- 2. ВЗРЫВ СЕРДЕЧЕК ПРИ КЛИКЕ ---
+        document.addEventListener('click', (e) => {
+            for(let i = 0; i < 5; i++) { // Вылетает сразу 5 сердечек
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤';
+                heart.style.position = 'fixed';
+                heart.style.left = e.clientX + 'px';
+                heart.style.top = e.clientY + 'px';
+                heart.style.fontSize = Math.random() * (30 - 15) + 15 + 'px';
+                heart.style.color = '#ff00ea';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '9999';
+                heart.style.transition = 'all 1s ease-out';
+                document.body.appendChild(heart);
+
+                // Случайное направление разлета
+                const navX = (Math.random() - 0.5) * 200;
+                const navY = (Math.random() - 0.5) * 200;
+
+                setTimeout(() => {
+                    heart.style.transform = `translate(${navX}px, ${navY}px) scale(0)`;
+                    heart.style.opacity = '0';
+                }, 10);
+
+                setTimeout(() => heart.remove(), 1000);
+            }
+        });
+
+        // --- 3. ПАСХАЛКА В КОНСОЛИ ---
+        console.log("%cError 200: Heart Overflow!", "color: #ff00ea; font-size: 30px; font-weight: bold;");
+        console.log("%cЯ тебя очень сильно люблю! Ты лучший программист!", "color: white; font-size: 20px;");
+    </script>
+</body>
+</html>
